@@ -1,0 +1,25 @@
+# 비밀값·서명 키
+.env
+.env.*
+*.key
+*.pem
+*.jks
+*.keystore
+*.p12
+secrets*
+# 개인 파일 (위치·콜 기록·메모)
+private/
+personal/
+*.local.*
+my-*
+calls*.json
+loads*.json
+# 도구
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+# 큰 스크린샷 (전체 페이지)
+screenshots/*-full.png

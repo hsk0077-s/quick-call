@@ -1,0 +1,13 @@
+{
+  "name": "quick-call",
+  "private": true,
+  "version": "1.0.0",
+  "description": "합짐 동네 목록 웹앱 — 테스트 도구만 (앱 자체는 빌드 없이 web/ 그대로 배포)",
+  "scripts": {
+    "test": "node C:/quick-call/tests/run_tests.js",
+    "shots": "node C:/quick-call/tests/screens.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
