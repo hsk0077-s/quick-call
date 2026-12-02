@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>합짐 동네</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="load" role="tab">합짐 목록</button>
+    <button class="tab" data-tab="find" role="tab">찾기</button>
+    <button class="tab" data-tab="set" role="tab">설정</button>
+  </nav>
+  <button id="gpsBtn" class="gps" title="현재 위치 사용">📍 위치 꺼짐</button>
+</header>
+
+<div id="loading" class="loading">자료 준비 중…</div>
+
+<main>
+<!-- ===== 기능 A: 합짐 목록 ===== -->
+<section id="tab-load" class="panel on">
+  <div id="loads"></div>
+
+  <details id="addBox" class="card add" open>
+    <summary>＋ 짐 실음 (최대 3건)</summary>
+    <button id="pairPaste" class="btn huge">📋 출발→도착 한 번에 붙여넣기</button>
+    <div class="io" data-io="from"><label>출발</label></div>
+    <div class="io" data-io="to"><label>도착</label></div>
+    <button id="addLoad" class="btn primary">짐 실음 등록</button>
+    <p id="addMsg" class="msg"></p>
+  </details>
+
+  <div id="kw" class="kw"></div>
+  <div id="corrMeta" class="meta"></div>
+  <div id="corr"></div>
+  <details class="card mapbox"><summary>지도 보기 (보조)</summary><div id="mapA" class="map"></div></details>
+</section>
+
+<!-- ===== 기능 B: 찾기 ===== -->
+<section id="tab-find" class="panel">
+  <div class="io" data-io="q"><label>동네 이름</label></div>
+  <div id="findCard"></div>
+  <details class="card"><summary>도착도 알면 넣기 (선택)</summary>
+    <div class="io" data-io="q2"><label>새 짐 도착</label></div>
+  </details>
+</section>
+
+<!-- ===== 설정 ===== -->
+<section id="tab-set" class="panel">
+  <div class="card">
+    <h3>경로 폭</h3>
+    <div class="seg" id="setWidth"></div>
+    <h3>도로 보정 계수 <small>(직선 × 계수)</small></h3>
+    <input id="setFactor" type="number" step="0.05" min="1" max="2" inputmode="decimal">
+    <h3>판정 기준</h3>
+    <div class="row3">
+      <label>초록 ≤ km<input id="setGreen" type="number" inputmode="decimal"></label>
+      <label>노랑 ≤ km<input id="setYellow" type="number" inputmode="decimal"></label>
+      <label>반대 방향 °<input id="setOpp" type="number" inputmode="numeric"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>조건 표시 (앞뒤에서 떼어 냄)</h3>
+    <div id="markers" class="chips"></div>
+    <div class="row"><input id="markerNew" placeholder="예: 냉" maxlength="4"><button id="markerAdd" class="btn">추가</button></div>
+    <button id="markerReset" class="btn small">기본값으로</button>
+  </div>
+  <div class="card">
+    <h3>내 줄임말 사전</h3>
+    <div id="dictList"></div>
+  </div>
+  <div class="card">
+    <h3>저장된 자료</h3>
+    <p class="note">짐·사전·설정은 이 휴대폰 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p>
+    <button id="clearAll" class="btn danger">모두 지우기</button>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  거리는 모두 직선 추정(× 보정 계수)입니다.<br>
+  지도·동네·도로: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> ·
+  행정동 경계: <a href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a> (통계청 원자료)
+  <div id="dataInfo"></div>
+</footer>
+
+<template id="ioTpl">
+  <div class="iorow">
+    <input class="ioin" type="text" autocomplete="off" enterkeyhint="search">
+    <button class="btn paste" title="붙여넣기">📋</button>
+    <button class="btn mic" title="말하기">🎤</button>
+  </div>
+  <div class="cands"></div>
+</template>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
